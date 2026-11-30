@@ -90,6 +90,16 @@ Please note:
 - The name of the file must be provided as a URI query parameter.
 - The file attached must be less than or equal to 5 megabytes.
 
+### Supported media types
+
+- `image/heic`
+- `image/bmp`
+- `image/jpeg`
+- `image/png`
+- `image/gif`
+- `application/pdf`
+- `text/csv`
+
 ### Request
 
 ```

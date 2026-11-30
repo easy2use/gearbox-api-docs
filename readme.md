@@ -49,6 +49,7 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN"
 
 These endpoints provide the same functionality as the standard endpoints, while also offering additional features. These endpoints require Premium API access that must be enabled by Gearbox Support and their usage will incur additional charges. Usage is billed at $3 AUD per asset per month.
 
+- [Attachments](premium_endpoints/attachments.md)
 - [Prestarts](premium_endpoints/prestarts.md)
 - [Fault Reports](premium_endpoints/fault_reports.md)
 

@@ -11,7 +11,7 @@ Please note:
 - Content-Type header `Content-Type: application/json` is required when POSTing fault reports into Gearbox.
 - Snake case object keys are required.
 - The OAuth application must have Premium API and fault report access enabled.
-- Attachment `base64` values should be Base64 data URIs.
+- [Upload each attachment](attachments.md) first, then use its `attachment_token` for `employee_signature` or `images`. Invalid, expired, or non-image tokens return `422 Unprocessable Entity`.
 
 ### Request
 
@@ -19,7 +19,7 @@ Please note:
 URL: https://api.gearbox.com.au/public/v1/premium/fault_reports
 Method: POST
 Content-Type: application/json
-Authorization: $ACCESS_TOKEN
+Authorization: Bearer $ACCESS_TOKEN
 
 {
   fleet_number: "",       // string, required, must match existing fleet number in system
@@ -30,16 +30,8 @@ Authorization: $ACCESS_TOKEN
   notes: "",              // string, optional, maximum 500 characters
   odometer_open: "",      // integer, optional
   hours_open: "",         // integer, optional
-  employee_signature: {   // object, optional
-    name: "",             // string, optional, filename
-    base64: ""            // string, optional, Base64 data URI; use base64
-  },
-  images: [               // array, optional
-    {
-      name: "",           // string, optional, filename
-      base64: ""          // string, optional, Base64 data URI; use base64
-    }
-  ]
+  employee_signature: "", // string, optional, image attachment token
+  images: [""]            // array of image attachment token strings, optional, maximum 5
 }
 ```
 
@@ -67,7 +59,7 @@ Authorization: $ACCESS_TOKEN
 curl --location --request POST 'https://api.gearbox.com.au/public/v1/premium/fault_reports' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
---header 'Authorization: ******' \
+--header "Authorization: Bearer $ACCESS_TOKEN" \
 --data-raw '{
   "fleet_number": "PM01",
   "created_at": "2021-10-01 12:00:00",
@@ -77,15 +69,7 @@ curl --location --request POST 'https://api.gearbox.com.au/public/v1/premium/fau
   "notes": "Some notes",
   "odometer_open": 5000,
   "hours_open": 1000,
-  "employee_signature": {
-    "name": "signature.png",
-    "base64": "data:image/png;base64,<base64-encoded-content>"
-  },
-  "images": [
-    {
-      "name": "fault.jpg",
-      "base64": "data:image/jpeg;base64,<base64-encoded-content>"
-    }
-  ]
+  "employee_signature": "<signature-attachment-token>",
+  "images": ["<fault-image-attachment-token>"]
 }'
 ```
