@@ -36,7 +36,7 @@ Authorization: Bearer $ACCESS_TOKEN
   items: [                // array, required, size must be less than or equal to 50
     {
       item_question: "",  // string, required, maximum 256 characters
-      passed: true,       // required: true, false, or "not_applicable"
+      passed: "",         // boolean or string, required, must be: true, false, or "not_applicable"
       fail_reason: "",    // string, optional, maximum 256 characters
       images: [""]        // array of image attachment token strings, optional, maximum 5 per item
     }
