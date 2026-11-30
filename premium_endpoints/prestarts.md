@@ -9,7 +9,7 @@ Please note:
 - Content-Type header `Content-Type: application/json` is required when POSTing prestarts into Gearbox.
 - Snake case object keys are required.
 - The OAuth application must have Premium API and prestart access enabled.
-- Attachment `base64` values should be Base64 data URIs
+- [Upload each attachment](attachments.md) first, then use its `attachment_token` for `employee_signature` or `items[].images`. Invalid, expired, or non-image tokens return `422 Unprocessable Entity`.
 
 ### Request
 
@@ -32,21 +32,13 @@ Authorization: Bearer $ACCESS_TOKEN
   latitude: "",           // float, optional
   longitude: "",          // float, optional
   notes: "",              // string, optional, maximum 500 characters
-  employee_signature: {   // object, optional
-    name: "",             // string, optional, filename
-    base64: ""            // string, optional, Base64 data URI; use base64
-  },
+  employee_signature: "", // string, optional, image attachment token
   items: [                // array, required, size must be less than or equal to 50
     {
       item_question: "",  // string, required, maximum 256 characters
-      passed: "",         // boolean, required, true or false
+      passed: "",         // boolean or string, required, must be: true, false, or "not_applicable"
       fail_reason: "",    // string, optional, maximum 256 characters
-      images: [           // array, optional
-        {
-          name: "",       // string, optional, filename
-          base64: ""      // string, optional, Base64 data URI; use base64
-        }
-      ]
+      images: [""]        // array of image attachment token strings, optional, maximum 5 per item
     }
   ]
 }
@@ -76,7 +68,7 @@ Authorization: Bearer $ACCESS_TOKEN
 curl --location --request POST 'https://api.gearbox.com.au/public/v1/premium/prestarts' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
---header 'Authorization: ******' \
+--header "Authorization: Bearer $ACCESS_TOKEN" \
 --data-raw '{
   "fleet_number": "PM01",
   "completed_at": "2021-10-01 12:00:00",
@@ -85,21 +77,13 @@ curl --location --request POST 'https://api.gearbox.com.au/public/v1/premium/pre
   "notes": "Some notes",
   "odometer": 5000,
   "hours": 1000,
-  "employee_signature": {
-    "name": "signature.png",
-    "base64": "data:image/png;base64,<base64-encoded-content>"
-  },
+  "employee_signature": "<signature-attachment-token>",
   "items": [
     {
       "item_question": "Check registration label is intact and current",
       "passed": true,
       "fail_reason": "",
-      "images": [
-        {
-          "name": "registration-label.jpg",
-          "base64": "data:image/jpeg;base64,<base64-encoded-content>"
-        }
-      ]
+      "images": ["<registration-label-attachment-token>"]
     },
     {
       "item_question": "Check all tyres for tread, damage & inflation - including spares",
