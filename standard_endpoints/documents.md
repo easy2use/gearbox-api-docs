@@ -12,6 +12,7 @@ Allowed parents are:
 - `vehicle`
 - `vehicle_image`
 - `service`
+- `service_jobcard_item`
 - `repair_item`
 - `tyre_item`
 - `prestart`
@@ -20,6 +21,7 @@ Allowed parents are:
 - `training`
 - `employee`
 - `inspection`
+- `inspection_jobcard_item`
 - `contractor`
 - `purchase_order`
 
@@ -72,6 +74,7 @@ Allowed parents are:
 - `vehicle`
 - `vehicle_image`
 - `service`
+- `service_jobcard_item`
 - `repair_item`
 - `tyre_item`
 - `prestart`
@@ -80,6 +83,7 @@ Allowed parents are:
 - `training`
 - `employee`
 - `inspection`
+- `inspection_jobcard_item`
 - `contractor`
 - `purchase_order`
 
@@ -89,6 +93,7 @@ Please note:
 - Content-Type and Content-Length of the file must be provided in the header.
 - The name of the file must be provided as a URI query parameter.
 - The file attached must be less than or equal to 5 megabytes.
+- Documents can't be attached to a `service_jobcard_item` or `inspection_jobcard_item` once its [jobcard](jobcards.md) has been manager signed. Use the jobcard endpoint to get the item IDs.
 
 ### Supported media types
 
