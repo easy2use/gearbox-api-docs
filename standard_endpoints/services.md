@@ -37,7 +37,6 @@ Please note:
 - fuel_usage_closed
 - tax
 - cost
-- tax_percent
 - purchase_order
 - invoice
 - invoice_date
@@ -103,7 +102,6 @@ Authorization: Bearer $ACCESS_TOKEN
       "hours_ontime_status_id": "overdue",
       "days_ontime_status_id": "no_prior_service",
       "cost": 55.0,
-      "tax_percent": 10.0,
       "purchase_order": "ABC123",
       "invoice": "ABC123",
       "invoice_date": "2020-01-14",
@@ -180,7 +178,6 @@ Authorization: Bearer $ACCESS_TOKEN
   fuel_usage_scheduled: ""  // integer, optional
   fuel_usage_closed: ""     // integer, optional
   cost: "",                 // float, optional, format: 100.00
-  tax_percent: 0.0,         // float, optional, format: 100.00
   purchase_order: "",       // string, optional, maximum 20 characters
   invoice: "",              // string, optional, maximum 45 characters
   invoice_date: "",         // date, optional, format: 'yyyy-mm-dd'
@@ -252,7 +249,6 @@ curl --location --request POST 'https://api.gearbox.com.au/public/v1/services' \
     "fuel_usage_scheduled": 123,
     "fuel_usage_closed": 123,
     "cost": 0.00,
-    "tax_percent": 10.0,
     "purchase_order": "Purchase order #123",
     "invoice": "Invoice #123",
     "invoice_date": "2021-01-02",
@@ -316,7 +312,6 @@ Authorization: Bearer $ACCESS_TOKEN
   fuel_usage_scheduled: ""  // integer, optional
   fuel_usage_closed: ""     // integer, optional
   cost: "",                 // float, optional, format: 100.00
-  tax_percent: 0.0,         // float, optional, format: 100.00
   purchase_order: "",       // string, optional, maximum 20 characters
   invoice: "",              // string, optional, maximum 45 characters
   invoice_date: "",         // date, optional, format: 'yyyy-mm-dd'
