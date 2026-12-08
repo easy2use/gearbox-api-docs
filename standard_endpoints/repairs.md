@@ -19,7 +19,8 @@ Please note:
 
 - id
 - vehicle
-- fault
+- fault (alias for `fault_number`)
+- fault_number
 - fleet_number
 - registration
 - repair_number
