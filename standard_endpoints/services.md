@@ -23,7 +23,7 @@ Please note:
 - registration
 - service_type
 - service_number
-- fault number
+- fault_number
 - date_open
 - odometer_scheduled
 - hours_scheduled
@@ -128,7 +128,7 @@ Authorization: Bearer $ACCESS_TOKEN
       ],
       "assigned_users": [
         {
-            "name": "Jack Jones"
+            "user": "Jack Jones"
         }
       ]
     }
@@ -272,7 +272,7 @@ curl --location --request POST 'https://api.gearbox.com.au/public/v1/services' \
     ],
     "assigned_users": [
         {
-            "name": "Jack Jones"
+            "user": "Jack Jones"
         }
     ]
 }'
