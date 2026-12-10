@@ -343,7 +343,7 @@ When an inspection is closed, Gearbox sets its next inspection due date based on
 
 - `date_closed` (default): the date closed plus the inspection type's interval.
 - `inspection_due_date`: the vehicle's current due date for the inspection type plus the interval. If the vehicle doesn't have one, the date closed is used instead.
-- `another_date`: the date provided in `next_inspection_due`. It is required when closing the inspection and must be after `date_closed`.
+- `another_date`: provide a date for `next_inspection_due`. The `next_inspection_due` is required when closing the inspection and the date provided must be after `date_closed`.
 
 `next_inspection_due` can only be provided when `calculate_next_due_from` is `another_date` in the same request. `calculate_next_due_from` must be one of the string values above; numeric values are rejected.
 
