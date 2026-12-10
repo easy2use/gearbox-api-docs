@@ -24,6 +24,7 @@ Allowed parents are:
 - `inspection_jobcard_item`
 - `contractor`
 - `purchase_order`
+- `fuel`
 
 Note: 
 - the page length for documents is 5
@@ -86,6 +87,7 @@ Allowed parents are:
 - `inspection_jobcard_item`
 - `contractor`
 - `purchase_order`
+- `fuel`
 
 Please note:
 
