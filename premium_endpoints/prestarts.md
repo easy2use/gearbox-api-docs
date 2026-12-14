@@ -1,5 +1,7 @@
 # Premium Prestarts
 
+- [Create premium prestarts](#create-premium-prestarts)
+
 ## Create premium prestarts
 
 `POST /public/v1/premium/prestarts` creates a prestart with the provided information and supports signature and image attachments.
@@ -8,7 +10,7 @@ Please note:
 
 - Content-Type header `Content-Type: application/json` is required when POSTing prestarts into Gearbox.
 - Snake case object keys are required.
-- The OAuth application must have Premium API and prestart access enabled.
+- The OAuth application must have Premium API and prestart access enabled, and the Maintenance module must be enabled for the account.
 - [Upload each attachment](attachments.md) first, then use its `attachment_token` for `employee_signature` or `items[].images`. Invalid, expired, or non-image tokens return `422 Unprocessable Entity`.
 
 ### Request
@@ -20,25 +22,34 @@ Content-Type: application/json
 Authorization: Bearer $ACCESS_TOKEN
 
 {
-  fleet_number: "",       // string, required, must match existing fleet number in system
-  completed_at: "",       // datetime, required, format: `yyyy-mm-dd hh:mm:ss +0000` - if timezone is not included it will be inferred from the businesses timezone
-  employee: "",           // string, required, if a match is not found then it is stored as a string
-  employee_number: "",    // integer, optional, if there are multiple employees with the same name you may use this field to specify your search
-  odometer: "",           // integer, optional
-  hours: "",              // integer, optional
-  spare1: "",             // string, optional, maximum 256 characters
-  spare2: "",             // string, optional, maximum 256 characters
-  spare3: "",             // string, optional, maximum 256 characters
-  latitude: "",           // float, optional
-  longitude: "",          // float, optional
-  notes: "",              // string, optional, maximum 500 characters
-  employee_signature: "", // string, optional, image attachment token
-  items: [                // array, required, size must be less than or equal to 50
+  fleet_number: "",        // string, required if registration is blank
+  registration: "",        // string, required if fleet_number is blank
+  completed_at: "",        // datetime, required, completion time
+  created_at: "",          // datetime, optional, original start time
+  employee: "",            // string, required if employee_number is blank
+  employee_number: "",     // employee identifier, optional when employee is supplied
+  completed: 1,            // integer, optional, number of prestarts completed
+  not_completed: 0,        // integer, optional, number of prestarts not completed
+  not_used: false,         // boolean, optional
+  odometer: 0,             // integer, optional, visual reading
+  hours: 0,                // integer, optional, visual reading
+  spare1: "",              // string, optional, maximum 256 characters
+  spare2: "",              // string, optional, maximum 256 characters
+  spare3: "",              // string, optional, maximum 256 characters
+  latitude: 0.0,           // number, optional
+  longitude: 0.0,          // number, optional
+  notes: "",               // string, optional, maximum 500 characters
+  page_number: "",         // string, optional, maximum 30 characters
+  operator_declaration: "", // string, optional, requires items
+  employee_signature: "",  // string, optional, image attachment token
+  items: [                 // array, required unless not_used is true, maximum 50 items
     {
-      item_question: "",  // string, required, maximum 256 characters
-      passed: "",         // boolean or string, required, must be: true, false, or "not_applicable"
-      fail_reason: "",    // string, optional, maximum 256 characters
-      images: [""]        // array of image attachment token strings, optional, maximum 5 per item
+      section: "",         // string, optional, maximum 256 characters
+      item_question: "",   // string, required, maximum 256 characters
+      passed: true,        // true, false, or "not_applicable", required
+      fail_reason: "",     // string, optional, maximum 256 characters
+      notes: "",           // string, optional, maximum 500 characters
+      images: [""]         // array of image attachment token strings, optional, maximum 5 per item
     }
   ]
 }
@@ -64,31 +75,38 @@ Authorization: Bearer $ACCESS_TOKEN
 
 ###### Example
 
-```
+```shell
 curl --location --request POST 'https://api.gearbox.com.au/public/v1/premium/prestarts' \
 --header 'Content-Type: application/json' \
 --header 'Accept: application/json' \
 --header "Authorization: Bearer $ACCESS_TOKEN" \
 --data-raw '{
   "fleet_number": "PM01",
-  "completed_at": "2021-10-01 12:00:00",
+  "created_at": "2026-12-14T08:00:00+11:00",
+  "completed_at": "2026-12-14T08:05:00+11:00",
   "employee": "John Smith",
   "employee_number": "7",
+  "completed": 1,
+  "not_completed": 0,
   "notes": "Some notes",
+  "page_number": "42",
   "odometer": 5000,
   "hours": 1000,
+  "operator_declaration": "I have completed the checks",
   "employee_signature": "<signature-attachment-token>",
   "items": [
     {
+      "section": "Registration",
       "item_question": "Check registration label is intact and current",
       "passed": true,
-      "fail_reason": "",
       "images": ["<registration-label-attachment-token>"]
     },
     {
-      "item_question": "Check all tyres for tread, damage & inflation - including spares",
+      "section": "Tyres",
+      "item_question": "Check all tyres for tread, damage and inflation",
       "passed": false,
-      "fail_reason": "Damage to spare tyre"
+      "fail_reason": "Damage to spare tyre",
+      "notes": "Needs attention"
     }
   ]
 }'
