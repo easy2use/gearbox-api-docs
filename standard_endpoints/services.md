@@ -53,7 +53,7 @@ Please note:
 - parts.total
 - repairers.name
 - repairers.code
-- assigned_users.name
+- assigned_user
 </details>
 
 ### Request
