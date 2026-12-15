@@ -169,6 +169,9 @@ Authorization: Bearer $ACCESS_TOKEN
 {
   employee: "",           // string, required unless employee_number is supplied, full employee name, maximum 90 characters
   employee_number: "",    // integer, optional, if there are multiple employees with the same name you may use this field to specify your search
+  created_at: "",         // datetime, optional, when the fit for duty was started, used to calculate time taken, defaults to completed_at,
+                          // set to completed_at if it is later, format: `yyyy-mm-dd hh:mm:ss +0000` - if timezone is not included it will be
+                          // inferred from the businesses timezone
   completed_at: "",       // datetime, required, format: `yyyy-mm-dd hh:mm:ss +0000` - if timezone is not included it will be inferred from the businesses timezone
   completed: "",          // integer, optional, number of fit for duties completed, defaults to 1
   not_completed: "",      // integer, optional, number of fit for duties not completed
@@ -213,6 +216,7 @@ curl --location --request POST 'https://api.gearbox.com.au/public/v1/fit_for_dut
 --data-raw '{
   "employee": "John Smith",
   "employee_number": 12345,
+  "created_at": "2026-12-10 06:43:30 +1000",
   "completed_at": "2026-12-10 06:45:12 +1000",
   "items": [
     {
