@@ -20,6 +20,7 @@ Please note:
 - fleet_number
 - created_at
 - notes
+- fault_number
 - employee
 - employee_number
 - fail_reason
@@ -44,6 +45,7 @@ Authorization: Bearer $ACCESS_TOKEN
       "fleet_number": "FLT123", 
       "created_at": "2023-06-21T09:01:09.276+10:00", 
       "notes": "Found oil pooled below asset",
+      "fault_number": 123,
       "employee_number": 7, 
       "employee": "John Smith", 
       "fail_reason": "Oil leaking", 
