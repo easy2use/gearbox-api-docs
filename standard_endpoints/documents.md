@@ -25,6 +25,7 @@ Allowed parents are:
 - `contractor`
 - `purchase_order`
 - `fuel`
+- `vehicle_reminder`
 
 Note: 
 - the page length for documents is 5
@@ -88,6 +89,7 @@ Allowed parents are:
 - `contractor`
 - `purchase_order`
 - `fuel`
+- `vehicle_reminder`
 
 Please note:
 
