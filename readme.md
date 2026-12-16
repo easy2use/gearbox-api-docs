@@ -32,6 +32,7 @@ curl -H "Authorization: Bearer $ACCESS_TOKEN"
 - [Fault Reports](standard_endpoints/fault_reports.md)
 - [Services](standard_endpoints/services.md)
 - [Jobcards](standard_endpoints/jobcards.md)
+- [Vehicle Reminders](standard_endpoints/vehicle_reminders.md)
 - [Tyres](standard_endpoints/tyres.md)
 - [Repairs](standard_endpoints/repairs.md)
 - [Odometers](standard_endpoints/odometers.md)
