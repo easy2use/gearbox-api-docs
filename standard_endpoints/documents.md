@@ -24,6 +24,7 @@ Allowed parents are:
 - `inspection_jobcard_item`
 - `contractor`
 - `purchase_order`
+- `fuel`
 - `vehicle_reminder`
 
 Note: 
@@ -87,6 +88,7 @@ Allowed parents are:
 - `inspection_jobcard_item`
 - `contractor`
 - `purchase_order`
+- `fuel`
 - `vehicle_reminder`
 
 Please note:
